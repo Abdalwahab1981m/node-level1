@@ -1,13 +1,26 @@
-const e = require('express');
-const express = require('express')
+const express = require('express');
 const app = express()
 const port = 3001
 const mongoose = require('mongoose');
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));// هذا السطر مهم جدا عشان يقدر يقرأ الداتا اللي جايه من الفورم فهو يحولها من شكل مشفر الى شكل مفهوم
 const MyData = require("./models/mydataSchema");
+app.set('view engine', 'ejs'); // هذا السطر مهم جدا عشان يقدر يعرض ملفات ال EJS اللي هي ملفات HTML لكن يمكن تكتب فيها كود جافا سكريبت
 
 app.get('/', (req, res) => {
-    res.sendFile("./views/home.html", { root: __dirname })
+    MyData.find()
+        .then((result) => {
+            res.render("home", { mytitle: "Home Page", arr: result });
+        })
+        .catch((err) => {
+            console.log(err);
+        });
+
+})
+
+
+
+app.get('/index.html', (req, res) => {
+    res.send("<h1>تم حفظ البيانات بنجاح</h1>")
 })
 
 
@@ -23,10 +36,6 @@ mongoose
         console.error("Error connecting to MongoDB", err)
     });
 
-
-app.get('/index.html', (req, res) => {
-    res.send("<h1>تم حفظ البيانات بنجاح</h1>")
-})
 
 app.post('/', (req, res) => {
 
