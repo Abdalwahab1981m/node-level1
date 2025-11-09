@@ -32,9 +32,29 @@ liveReloadServer.server.once("connection", () => {
 
 // تعريف الراوتس (المسارات) القت get ===================
 // تعريف الراوتس (المسارات) القت get ===================
+
 app.get('/', (req, res) => {
-    res.render("index", {});
+    CustomerData.find().then((customers) => {
+        res.render("index", { customers: customers });
+    }).catch((err) => {
+        console.log(err);
+        res.render("index", { customers: [] }); //
+    });
 })
+
+
+
+
+
+
+
+
+// app.get('/', (req, res) => {
+//     res.render("index", {});
+// })
+
+
+
 app.get('/user/add.html', (req, res) => {
     res.render("user/add");
 })
@@ -63,7 +83,7 @@ app.post('/user/add.html', (req, res) => {
     });
     customerData.save()
         .then(() => {
-            res.redirect('/user/view.html');
+            res.redirect('/');
         })
         .catch((err) => {
             console.log(err);
