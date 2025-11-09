@@ -3,13 +3,13 @@ const app = express()
 const port = 3001
 const mongoose = require('mongoose');
 app.use(express.urlencoded({ extended: true }));// هذا السطر مهم جدا عشان يقدر يقرأ الداتا اللي جايه من الفورم فهو يحولها من شكل مشفر الى شكل مفهوم
-const MyData = require("./models/mydataSchema");
+const CustomerData = require("./models/CustomerSchema");
 app.set('view engine', 'ejs'); // هذا السطر مهم جدا عشان يقدر يعرض ملفات ال EJS اللي هي ملفات HTML لكن يمكن تكتب فيها كود جافا سكريبت
 app.use(express.static('public'));// هذا السطر مهم جدا عشان يقدر يعرض الملفات الستاتيك اللي هي ملفات ال CSS وال JS والصور
 
 
-//  ملف التحديث التلقائي اللي للأسف ما اشتغل معاي =================== 
-//  ملف التحديث التلقائي اللي للأسف ما اشتغل معاي =================== 
+//  ملف التحديث التلقائي  =================== 
+//  ملف التحديث التلقائي  =================== 
 const path = require("path");
 const livereload = require("livereload");
 const liveReloadServer = livereload.createServer();
@@ -24,11 +24,14 @@ liveReloadServer.server.once("connection", () => {
         liveReloadServer.refresh("/");
     }, 100);
 });
-// نهاية ملف التحديث التلقائي اللي للأسف ما اشتغل معاي =================== 
-// نهاية ملف التحديث التلقائي اللي للأسف ما اشتغل معاي =================== 
+// نهاية ملف التحديث التلقائي  =================== 
+// نهاية ملف التحديث التلقائي  =================== 
 
 
 
+
+// تعريف الراوتس (المسارات) القت get ===================
+// تعريف الراوتس (المسارات) القت get ===================
 app.get('/', (req, res) => {
     res.render("index", {});
 })
@@ -41,6 +44,37 @@ app.get('/user/view.html', (req, res) => {
 app.get('/user/edit.html', (req, res) => {
     res.render("user/edit");
 })
+// تعريف الراوتس (المسارات) القت get  //نهاية// ===================
+// تعريف الراوتس (المسارات) القت get  //نهاية// ===================
+
+
+
+// تعريف الراوتس (المسارات) البوست post ===================
+// تعريف الراوتس (المسارات) البوست post ===================
+app.post('/user/add.html', (req, res) => {
+    const customerData = new CustomerData({
+        FirstName: req.body.FirstName,
+        LastName: req.body.LastName,
+        Email: req.body.Email,
+        Telephone: req.body.Telephone,
+        Age: req.body.Age,
+        Country: req.body.Country,
+        Gender: req.body.Gender,
+    });
+    customerData.save()
+        .then(() => {
+            res.redirect('/user/view.html');
+        })
+        .catch((err) => {
+            console.log(err);
+            res.render("user/add");
+        });
+});
+
+// تعريف الراوتس (المسارات) البوست post //نهاية// ===================
+// تعريف الراوتس (المسارات) البوست post //نهاية// ===================
+
+
 
 // app.get('/user/add.html', (req, res) => {
 //     res.render("user/add");
