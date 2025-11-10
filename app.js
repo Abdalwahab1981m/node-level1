@@ -6,7 +6,7 @@ app.use(express.urlencoded({ extended: true }));// هذا السطر مهم جد
 const CustomerData = require("./models/CustomerSchema");
 app.set('view engine', 'ejs'); // هذا السطر مهم جدا عشان يقدر يعرض ملفات ال EJS اللي هي ملفات HTML لكن يمكن تكتب فيها كود جافا سكريبت
 app.use(express.static('public'));// هذا السطر مهم جدا عشان يقدر يعرض الملفات الستاتيك اللي هي ملفات ال CSS وال JS والصور
-
+var moment = require('moment'); // هذا السطر لفرمتت التاريخ التواريخ 
 
 //  ملف التحديث التلقائي  =================== 
 //  ملف التحديث التلقائي  =================== 
@@ -35,51 +35,12 @@ liveReloadServer.server.once("connection", () => {
 
 app.get('/', (req, res) => {
     CustomerData.find().then((customers) => {
-        res.render("index", { customers: customers });
+        res.render("index", { customers: customers, moment: moment });
     }).catch((err) => {
         console.log(err);
         res.render("index", { customers: [] }); //
     });
 })
-
-
-
-
-
-// السطر الثاني هو التجربة =====================
-// السطر الثاني هو التجربة =====================
-// السطر الثاني هو التجربة =====================
-// السطر الثاني هو التجربة =====================
-
-
-
-
-// href="./user/View/690f48ed596acdf26bdf2da5"
-
-app.get('/user/:id', (req, res) => {
-    CustomerData.findById(req.params.id).then((customer) => {
-        res.render("user/view", { customer: customer });
-    }).catch((err) => {
-        console.log(err);
-        res.status(500).send("Server error");
-    });
-
-    // console.log(req.params.id);
-    // res.render("user/view");
-})
-
-
-
-
-
-// app.get('/user/view.html', (req, res) => {
-//     res.render("user/view");
-// })
-
-
-
-
-
 app.get('/user/add.html', (req, res) => {
     res.render("user/add");
 })
@@ -87,6 +48,18 @@ app.get('/user/add.html', (req, res) => {
 app.get('/user/edit.html', (req, res) => {
     res.render("user/edit");
 })
+
+// بداية الراوت اللي بيكون فيه برامتر أو متغير والذي مفروض يكون في الالأخييييييير حتى لا تحصل مشاكل 
+// بداية الراوت اللي بيكون فيه برامتر أو متغير والذي مفروض يكون في الالأخييييييير حتى لا تحصل مشاكل 
+app.get('/user/:id', (req, res) => {
+    CustomerData.findById(req.params.id).then((customer) => {
+        res.render("user/view", { customer: customer, moment: moment });
+    }).catch((err) => {
+        console.log(err);
+        res.status(500).send("Server error");
+    });
+})
+
 // تعريف الراوتس (المسارات) القت get  //نهاية// ===================
 // تعريف الراوتس (المسارات) القت get  //نهاية// ===================
 

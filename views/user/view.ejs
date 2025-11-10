@@ -99,12 +99,17 @@
 
                 <tr>
                   <th scope="row">Created on</th>
-                  <td>Test6</td>
+                  <td>
+                    <%= moment(customer.createdAt).format("MMM Do YY") %>
+                  </td>
                 </tr>
 
                 <tr>
                   <th scope="row">Last Update</th>
-                  <td>Test7</td>
+
+                  <td>
+                    <%= moment(customer.updatedAt).fromNow() %>
+                  </td>
                 </tr>
               </tbody>
             </table>

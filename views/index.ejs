@@ -79,7 +79,9 @@
                     <td>
                       <%= customer.Age %>
                     </td>
-                    <td>1 days ago </td>
+                    <td>
+                      <%= moment(customer.updatedAt).format("MMM Do YY") %>
+                    </td>
                     <td>
 
 

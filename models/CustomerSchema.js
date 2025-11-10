@@ -10,7 +10,7 @@ const userSchema = new Schema({
     Age: Number,
     Country: String,
     Gender: String,
-});
+}, { timestamps: true });
 
 const CustomerData = mongoose.model('CustomerData', userSchema);
 
