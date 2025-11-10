@@ -16,11 +16,3 @@ const CustomerData = mongoose.model('CustomerData', userSchema);
 
 module.exports = CustomerData;
 
-
-//أكواد زيادة للتجربة فقط لا غير
-//أكواد زيادة للتجربة فقط لا غير
-//أكواد زيادة للتجربة فقط لا غير
-// for (let i = 0; i < 10; i++) {
-//     let nom = i + 1;
-// };
-

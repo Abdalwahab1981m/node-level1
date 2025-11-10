@@ -46,21 +46,44 @@ app.get('/', (req, res) => {
 
 
 
+// السطر الثاني هو التجربة =====================
+// السطر الثاني هو التجربة =====================
+// السطر الثاني هو التجربة =====================
+// السطر الثاني هو التجربة =====================
 
 
 
-// app.get('/', (req, res) => {
-//     res.render("index", {});
+
+// href="./user/View/690f48ed596acdf26bdf2da5"
+
+app.get('/user/:id', (req, res) => {
+    CustomerData.findById(req.params.id).then((customer) => {
+        res.render("user/view", { customer: customer });
+    }).catch((err) => {
+        console.log(err);
+        res.status(500).send("Server error");
+    });
+
+    // console.log(req.params.id);
+    // res.render("user/view");
+})
+
+
+
+
+
+// app.get('/user/view.html', (req, res) => {
+//     res.render("user/view");
 // })
+
+
 
 
 
 app.get('/user/add.html', (req, res) => {
     res.render("user/add");
 })
-app.get('/user/view.html', (req, res) => {
-    res.render("user/view");
-})
+
 app.get('/user/edit.html', (req, res) => {
     res.render("user/edit");
 })
