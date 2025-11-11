@@ -7,6 +7,8 @@ const CustomerData = require("./models/CustomerSchema");
 app.set('view engine', 'ejs'); // هذا السطر مهم جدا عشان يقدر يعرض ملفات ال EJS اللي هي ملفات HTML لكن يمكن تكتب فيها كود جافا سكريبت
 app.use(express.static('public'));// هذا السطر مهم جدا عشان يقدر يعرض الملفات الستاتيك اللي هي ملفات ال CSS وال JS والصور
 var moment = require('moment'); // هذا السطر لفرمتت التاريخ التواريخ 
+var methodOverride = require('method-override') // هذا السطر من أجل دالة الحذف من قاعدة البيانات
+app.use(methodOverride('_method'))
 
 //  ملف التحديث التلقائي  =================== 
 //  ملف التحديث التلقائي  =================== 
@@ -16,6 +18,7 @@ const liveReloadServer = livereload.createServer();
 // المراقبة: يمكنك إضافة مجلد views أيضاً هنا
 liveReloadServer.watch(path.join(__dirname, 'public'));
 const connectLiveReload = require("connect-livereload");
+const { error } = require('console');
 app.use(connectLiveReload());
 // const connectLiveReload = require("connect-livereload");
 // هذا الجزء يضمن التحديث التلقائي في أول مرة عند فتح المتصفح
@@ -45,13 +48,11 @@ app.get('/user/add.html', (req, res) => {
     res.render("user/add");
 })
 
-app.get('/user/edit.html', (req, res) => {
-    res.render("user/edit");
-})
 
 // بداية الراوت اللي بيكون فيه برامتر أو متغير والذي مفروض يكون في الالأخييييييير حتى لا تحصل مشاكل 
 // بداية الراوت اللي بيكون فيه برامتر أو متغير والذي مفروض يكون في الالأخييييييير حتى لا تحصل مشاكل 
-app.get('/user/:id', (req, res) => {
+// عرض بيانات العميل 
+app.get('/View/:id', (req, res) => {
     CustomerData.findById(req.params.id).then((customer) => {
         res.render("user/view", { customer: customer, moment: moment });
     }).catch((err) => {
@@ -59,6 +60,38 @@ app.get('/user/:id', (req, res) => {
         res.status(500).send("Server error");
     });
 })
+
+// تعديل العميل 
+app.get('/edit/:id', (req, res) => {
+    CustomerData.findById(req.params.id)
+        .then((customer) => {
+            res.render("user/edit", { customer: customer, moment: moment });
+        }).catch((err) => {
+            console.log(err);
+            res.status(500).send("Server error");
+        });
+})
+
+
+// حذف العميل 
+app.delete('/delete/:id', (req, res) => {
+    // CustomerData.findByIdAndDelete(req.params.id)  هذه الدالة أيضا تستخدم للحذف عندما تريد أن تجلب جميع بيانات العنصر المحذوب لتستخدمها
+    CustomerData.deleteOne({ _id: req.params.id }) // أما هذه فتحذف مباشرة دون جلب أي بيانات
+        .then(() => {
+            res.redirect("/")
+        }).catch((error) => {
+            console.log(error)
+        })
+
+})
+// app.delete('/delete/:id', (req, res) => {
+//    .then(() => {
+//         res.render("/");
+//     }).catch((err) => {
+//         console.log(err);
+//         res.status(500).send("Server error");
+//     });
+// })
 
 // تعريف الراوتس (المسارات) القت get  //نهاية// ===================
 // تعريف الراوتس (المسارات) القت get  //نهاية// ===================

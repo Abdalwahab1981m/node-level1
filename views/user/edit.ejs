@@ -33,11 +33,16 @@
             <nav class="px-2 mt-4 d-flex flex-wrap justify-content-between" aria-label="breadcrumb">
               <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="/">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Ali Hassan</li>
+                <li class="breadcrumb-item active" aria-current="page">
+                  <%= customer.FirstName %>
+                    <%= customer.LastName %>
+                </li>
               </ol>
 
 
-              <p class="me-md-5"> <span class="fw-medium fs-6">Id :</span> 6487021520bcf1af6319484c</p>
+              <p class="me-md-5"> <span class="fw-medium fs-6">Id :</span>
+                <%= customer._id %>
+              </p>
             </nav>
 
 
@@ -122,9 +127,15 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                   Close
                 </button>
-                <button type="button" class="btn btn-danger">
-                  Delete
-                </button>
+
+
+
+                <form method="POST" action="/delete/<%=customer._id %>?_method=DELETE">
+                  <button type="submit" class="btn btn-danger">
+                    Delete
+                  </button>
+                </form>
+
               </div>
             </div>
           </div>
