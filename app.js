@@ -39,6 +39,7 @@ liveReloadServer.server.once("connection", () => {
 app.get('/', (req, res) => {
     CustomerData.find().then((customers) => {
         res.render("index", { customers: customers, moment: moment });
+
     }).catch((err) => {
         console.log(err);
         res.render("index", { customers: [] }); //
@@ -84,18 +85,6 @@ app.delete('/delete/:id', (req, res) => {
         })
 
 })
-// app.delete('/delete/:id', (req, res) => {
-//    .then(() => {
-//         res.render("/");
-//     }).catch((err) => {
-//         console.log(err);
-//         res.status(500).send("Server error");
-//     });
-// })
-
-// تعريف الراوتس (المسارات) القت get  //نهاية// ===================
-// تعريف الراوتس (المسارات) القت get  //نهاية// ===================
-
 
 
 // تعريف الراوتس (المسارات) البوست post ===================
@@ -123,11 +112,6 @@ app.post('/user/add.html', (req, res) => {
 // تعريف الراوتس (المسارات) البوست post //نهاية// ===================
 // تعريف الراوتس (المسارات) البوست post //نهاية// ===================
 
-
-
-// app.get('/user/add.html', (req, res) => {
-//     res.render("user/add");
-// })
 
 mongoose
     .connect("mongodb+srv://1981As:*713098038As@mydb.ex9jp1q.mongodb.net/all-data?appName=MyDB")

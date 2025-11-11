@@ -62,32 +62,26 @@
                 </div>
               </div>
 
-              <div>
-                <div class="col-md-6">
-                  <label for="inputCountry" class="form-label">Country:</label>
-                  <select name="Country" id="inputCountry" class="form-select">
-                    <option selected hidden disabled>Choose here ...</option>
 
-                    <option>Morocco</option>
-                    <option>Egypt</option>
-                  </select>
+              <!-- هنا قمت بعمل هذا الاختصار والأستاذ لم يفعله  -->
+              <%- include('../components/Countries.ejs') %>
+                <!-- هنا قمت بعمل هذا الاختصار والأستاذ لم يفعله  -->
+
+
+                <div>
+                  <div class="col-md-6">
+                    <label for="inputGender" class="form-label">Gender:</label>
+                    <select name="Gender" id="inputGender" class="form-select">
+                      <option selected hidden disabled>Choose here ...</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                    </select>
+                  </div>
                 </div>
-              </div>
 
-              <div>
-                <div class="col-md-6">
-                  <label for="inputGender" class="form-label">Gender:</label>
-                  <select name="Gender" id="inputGender" class="form-select">
-                    <option selected hidden disabled>Choose here ...</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                  </select>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">Submit</button>
                 </div>
-              </div>
-
-              <div class="col-12">
-                <button type="submit" class="btn btn-primary">Submit</button>
-              </div>
             </form>
         </section>
     </main>
