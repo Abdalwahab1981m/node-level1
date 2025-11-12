@@ -52,49 +52,40 @@
 
 
 
-            <form class="mx-0 row gx-3 gy-4 mt-2">
+            <form method="POST" action="/edit/<%=customer._id %>?_method=PUT" class="mx-0 row gx-3 gy-4 mt-2">
               <div class="col-md-6">
                 <label for="inputfirstName4" class="form-label">First Name:</label>
-                <input value="<%= customer.FirstName %>" placeholder="لا يوجد اسم للعميل ..." type="text"
-                  class="form-control" id="inputfirstName4" />
+                <input name="FirstName" value="<%= customer.FirstName %>" placeholder="لا يوجد اسم للعميل ..."
+                  type="text" class="form-control" id="inputfirstName4" />
               </div>
               <div class="col-md-6">
                 <label for="inputlastName4" class="form-label">Last Name:</label>
-                <input value="<%= customer.LastName %>" placeholder="لا يوجد اسم آخير للعميل..." type="text"
-                  class="form-control" id="inputlastName4" />
+                <input name="LastName" value="<%= customer.LastName %>" placeholder="لا يوجد اسم آخير للعميل..."
+                  type="text" class="form-control" id="inputlastName4" />
               </div>
 
               <div class="col-md-6">
                 <label for="inputemail4" class="form-label">Email:</label>
-                <input value="<%= customer.Email %>" placeholder="ali@gmail.com" type="email" class="form-control"
-                  id="inputemail4" />
+                <input name="Email" value="<%= customer.Email %>" placeholder="ali@gmail.com" type="email"
+                  class="form-control" id="inputemail4" />
               </div>
               <div class="col-md-6">
                 <label for="inputtele4" class="form-label">Telephone:</label>
-                <input value="<%= customer.Telephone %>" placeholder="011987899" type="number" class="form-control"
-                  id="inputtele4" />
+                <input name="Telephone" value="<%= customer.Telephone %>" placeholder="011987899" type="number"
+                  class="form-control" id="inputtele4" />
               </div>
 
               <div>
                 <div class="col-md-6">
                   <label for="inputage4" class="form-label">Age:</label>
-                  <input value="<%= customer.Age %>" placeholder="العمر: ..." type="number" class="form-control"
-                    id="inputage4" />
+                  <input name="Age" value="<%= customer.Age %>" placeholder="العمر: ..." type="number"
+                    class="form-control" id="inputage4" />
                 </div>
               </div>
-
-
-
-
-
-
-
 
               <div>
                 <div class="col-md-6">
                   <label for="inputCountry" class="form-label">Country:</label>
-
-
                   <% const arrayCountries=[ "الجمهورية اليمنية" ,"المملكة العربية السعودية", "الإمارات العربية المتحدة"
                     , "جمهورية مصر العربية" , "المملكة الأردنية الهاشمية" , "الجمهورية اللبنانية" , "دولة فلسطين"
                     , "الجمهورية التونسية" , "المملكة المغربية" , "جمهورية العراق" , "دولة الكويت" , "دولة قطر"
@@ -104,34 +95,25 @@
 
                     <select name="Country" id="inputCountry" class="form-select">
                       <option hidden disabled>اختر الدولة...</option>
-
-
-
-
                       <% arrayCountries.forEach(Contry=> { %>
                         <option <%=customer.Country===Contry ? "selected" : "" %>>
                           <%= Contry %>
                         </option>
                         <% }) %>
-
                     </select>
-
                 </div>
               </div>
-
-
-
 
 
               <div>
                 <div class="col-md-6">
                   <label for="inputGender" class="form-label">Gender:</label>
-                  <select id="inputGender" class="form-select">
+                  <select name="Gender" id="inputGender" class="form-select">
                     <option selected hidden disabled>Choose here ...</option>
 
 
-                    <option <%=customer.Gender==="Male" ? "selected" : "" %> >Male</option>
-                    <option <%=customer.Gender==="Female" ? "selected" : "" %> >Female</option>
+                    <option <%=customer.Gender==="Male ذكر" ? "selected" : "" %> >Male ذكر</option>
+                    <option <%=customer.Gender==="Female أنثى" ? "selected" : "" %> >Female أنثى</option>
                   </select>
                 </div>
               </div>

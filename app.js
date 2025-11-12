@@ -52,7 +52,7 @@ app.get('/user/add.html', (req, res) => {
 
 // بداية الراوت اللي بيكون فيه برامتر أو متغير والذي مفروض يكون في الالأخييييييير حتى لا تحصل مشاكل 
 // بداية الراوت اللي بيكون فيه برامتر أو متغير والذي مفروض يكون في الالأخييييييير حتى لا تحصل مشاكل 
-// عرض بيانات العميل 
+//فتحت نافذةعرض بيانات العميل مع ارسال البيانات لها  
 app.get('/View/:id', (req, res) => {
     CustomerData.findById(req.params.id).then((customer) => {
         res.render("user/view", { customer: customer, moment: moment });
@@ -62,7 +62,7 @@ app.get('/View/:id', (req, res) => {
     });
 })
 
-// تعديل العميل 
+// فتحت نافذة تعديل العميل مع ارسال البيانات لها  
 app.get('/edit/:id', (req, res) => {
     CustomerData.findById(req.params.id)
         .then((customer) => {
@@ -76,8 +76,20 @@ app.get('/edit/:id', (req, res) => {
 
 // حذف العميل 
 app.delete('/delete/:id', (req, res) => {
-    // CustomerData.findByIdAndDelete(req.params.id)  هذه الدالة أيضا تستخدم للحذف عندما تريد أن تجلب جميع بيانات العنصر المحذوب لتستخدمها
+    // CustomerData.findByIdAndDelete(req.params.id)  هذه الدالة أيضا تستخدم للحذف عندما تريد أن تجلب جميع بيانات العنصر المحذوف لتستخدمها
     CustomerData.deleteOne({ _id: req.params.id }) // أما هذه فتحذف مباشرة دون جلب أي بيانات
+        .then(() => {
+            res.redirect("/")
+        }).catch((error) => {
+            console.log(error)
+        })
+
+})
+
+// تعديل العميل 
+app.put('/edit/:id', (req, res) => {
+    // CustomerData.findByIdAndUpdate(req.params.id, req.body) هذه الدالة تستخدم عندما تحتاج البيانات القديمة فتجلبها فتأتي بها من الريكوست الخاصة بالذن يعني الأقواس اللي بجوار الذن بعد الدالة 
+    CustomerData.updateOne({ _id: req.params.id }, req.body)
         .then(() => {
             res.redirect("/")
         }).catch((error) => {
@@ -90,7 +102,18 @@ app.delete('/delete/:id', (req, res) => {
 // تعريف الراوتس (المسارات) البوست post ===================
 // تعريف الراوتس (المسارات) البوست post ===================
 app.post('/user/add.html', (req, res) => {
-    const customerData = new CustomerData({
+    // يوجد طريقة للحفظ هذه الأولى باستخدما الدالة save والثاني create
+    // const customerData = new CustomerData({
+    //     FirstName: req.body.FirstName,
+    //     LastName: req.body.LastName,
+    //     Email: req.body.Email,
+    //     Telephone: req.body.Telephone,
+    //     Age: req.body.Age,
+    //     Country: req.body.Country,
+    //     Gender: req.body.Gender,
+    // });
+    // customerData.save()
+    CustomerData.create({
         FirstName: req.body.FirstName,
         LastName: req.body.LastName,
         Email: req.body.Email,
@@ -98,8 +121,7 @@ app.post('/user/add.html', (req, res) => {
         Age: req.body.Age,
         Country: req.body.Country,
         Gender: req.body.Gender,
-    });
-    customerData.save()
+    })
         .then(() => {
             res.redirect('/');
         })
