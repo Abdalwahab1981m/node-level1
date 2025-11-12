@@ -131,6 +131,19 @@ app.post('/user/add.html', (req, res) => {
         });
 });
 
+// البحث
+app.post('/search', (req, res) => {
+    CustomerData.find({ 'Age': { $lt: 50 } })
+        .then((result) => {
+            console.log("2222222222222222222222222222222222222")
+            console.log(result)
+            res.render("user/search", { result: result, moment: moment });
+
+        }).catch((error) => {
+            console.log(error)
+        })
+});
+
 // تعريف الراوتس (المسارات) البوست post //نهاية// ===================
 // تعريف الراوتس (المسارات) البوست post //نهاية// ===================
 
