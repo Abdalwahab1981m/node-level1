@@ -45,6 +45,7 @@ app.get('/', (req, res) => {
         res.render("index", { customers: [] }); //
     });
 })
+
 app.get('/user/add.html', (req, res) => {
     res.render("user/add");
 })
@@ -133,10 +134,13 @@ app.post('/user/add.html', (req, res) => {
 
 // البحث
 app.post('/search', (req, res) => {
-    CustomerData.find({ 'Age': { $lt: 50 } })
+    console.log("555555555555555555555")
+    const srch = req.body.search.trim()//trim() تحذف المسافات 
+    console.log(srch)
+
+    // CustomerData.find({ $or:[{'Age': { $gt: srch }}, {'Age': { $gt: srch }}]  })
+    CustomerData.find({ $or: [{ FirstName: srch }, { LastName: srch }] })
         .then((result) => {
-            console.log("2222222222222222222222222222222222222")
-            console.log(result)
             res.render("user/search", { result: result, moment: moment });
 
         }).catch((error) => {

@@ -54,59 +54,50 @@
 
 
 
-
-
-
-
-
-                <% for( let index=0; index < result.length; index++ ) { %>
+                <% result.forEach((customer, i)=> { %>
                   <tr>
-                    <th scope="row">1</th>
+                    <th scope="row">
+                      <%= i+1 %>
+                    </th>
                     <td>
-                      <%= result[index].FirstName %>
-                        <%= result[index].LastName %>
+                      <%= customer.FirstName %>
+                        <%= customer.LastName %>
                     </td>
                     <td>
-                      <%= result[index].Gender %>
+                      <%= customer.Gender %>
                     </td>
                     <td>
-                      <%= result[index].Country %>
+                      <%= customer.Country %>
                     </td>
-
-
-
-
-
-                    <!-- هذه لم أقم بربطها بأرقامها  -->
-                    <!-- هذه لم أقم بربطها بأرقامها  -->
-                    <!-- هذه لم أقم بربطها بأرقامها  -->
-
                     <td>
                       <a data-bs-toggle="tooltip" data-bs-title="View details" data-bs-placement="top"
-                        class="btn btn-primary btn-sm" href="./user/view.html"><i class="bi bi-eye"></i></a>
+                        class="btn btn-primary btn-sm" href="/view/<%=customer._id %>"><i class="bi bi-eye"></i></a>
 
                       <a data-bs-toggle="tooltip" data-bs-title="Edit user" data-bs-placement="top"
-                        class="btn btn-primary btn-sm" href="./user/edit.html">
+                        class="btn btn-primary btn-sm" href="/edit/<%=customer._id %>">
                         <i class="bi bi-pencil"></i>
                       </a>
-                      <button data-bs-toggle="tooltip" data-bs-title="Delete user" data-bs-placement="top"
-                        class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash"></i>
-                      </button>
+
+                      <form style="display: inline;" method="POST" action="/delete/<%=customer._id %>?_method=DELETE">
+                        <button type="submit" data-bs-toggle="tooltip" data-bs-title="Delete user"
+                          data-bs-placement="top" class="btn btn-danger btn-sm">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </form>
                     </td>
-
-                    <% } %>
-
-
-
-
-
-
-
-
-
+                    <% }) %>
 
                   </tr>
+
+
+
+
+
+
+
+
+
+
               </tbody>
             </table>
         </section>
