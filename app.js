@@ -33,8 +33,6 @@ liveReloadServer.server.once("connection", () => {
 // نهاية ملف التحديث التلقائي  =================== 
 
 
-
-
 mongoose
     .connect("mongodb+srv://1981As:*713098038As@mydb.ex9jp1q.mongodb.net/all-data?appName=MyDB")
     .then(() => {
